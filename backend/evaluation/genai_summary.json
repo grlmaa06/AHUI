@@ -1,0 +1,26 @@
+{
+  "model": "Gemini",
+  "total_tests": 20,
+  "ai_agent": {
+    "total_tests": 10,
+    "successful_tests": 10,
+    "total_score": 20,
+    "maximum_score": 20,
+    "quality_score_percentage": 100.0,
+    "average_response_time": 4.22,
+    "min_response_time": 1.76,
+    "max_response_time": 7.77
+  },
+  "receipt_ai": {
+    "total_tests": 10,
+    "successful_tests": 10,
+    "total_score": 100,
+    "maximum_score": 100,
+    "quality_score_percentage": 100.0,
+    "average_response_time": 3.63,
+    "min_response_time": 2.14,
+    "max_response_time": 6.28
+  },
+  "receipt_data_type": "Synthetic test data",
+  "average_response_time": 3.92
+}

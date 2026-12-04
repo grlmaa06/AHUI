@@ -1,0 +1,27 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Node.js
+node_modules/
+.next/
+out/
+.vercel/
+
+# Security keys
+*.pem
+*.key
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
