@@ -74,6 +74,7 @@ def scan_receipt(
         )
 
     except Exception as e:
+        print("Gemini error type:", type(e).__name__, flush=True)
         print("Gemini error code:", getattr(e, "code", None), flush=True)
         print("Gemini error status:", getattr(e, "status", None), flush=True)
 
