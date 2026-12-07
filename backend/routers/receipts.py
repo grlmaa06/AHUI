@@ -77,6 +77,7 @@ def scan_receipt(
         print("Gemini error type:", type(e).__name__, flush=True)
         print("Gemini error code:", getattr(e, "code", None), flush=True)
         print("Gemini error status:", getattr(e, "status", None), flush=True)
+        print("Gemini error message:", getattr(e, "message", None), flush=True)
 
         raise HTTPException(
             status_code=502,
