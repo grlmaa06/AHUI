@@ -74,10 +74,12 @@ def scan_receipt(
         )
 
     except Exception as e:
-        print("Gemini error:", type(e).__name__)
+        print("Gemini error code:", getattr(e, "code", None), flush=True)
+        print("Gemini error status:", getattr(e, "status", None), flush=True)
 
         raise HTTPException(
-            502, "AI receipt scanning failed"
+            status_code=502,
+            detail="Gemini receipt processing failed"
         )
 
     receipt = {
