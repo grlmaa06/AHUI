@@ -1,572 +1,248 @@
-# AHUI — AI-powered Smart Living
+<div align="center">
+  <img src="frontend/public/logo.png" alt="AHUI logo" width="145">
+  <h1>AHUI</h1>
+  <p><strong>Гэртээ санаа амар. Өдөр бүр ухаалаг.</strong></p>
+  <p>AI-powered household management · AI Academy Changemakers · Team 22</p>
+  <p><strong>Checkpoint 2 | MVP v1.0</strong></p>
+  <p><a href="https://ahui-three.vercel.app">Web App</a> · <a href="https://github.com/grlmaa06/AHUI">GitHub Repository</a></p>
+</div>
 
-**Өрхийн хэрэглээний ухаалаг AI туслах**
+---
 
-AI Academy Changemakers 2026 | Team 22
+## Төслийн тухай
 
-![Next.js](https://img.shields.io/badge/Next.js-Frontend-black)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
-![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248)
-![Python](https://img.shields.io/badge/Python-ML-3776AB)
-![Gemini](https://img.shields.io/badge/Gemini-Generative_AI-4285F4)
+**AHUI** нь өрхийн бүтээгдэхүүний нөөц, өдөр тутмын хэрэглээ, худалдан авалт болон сарын төсвийг нэг дор удирдах ухаалаг веб апп юм. Өрх бүрийн хэрэглээний давтамж өөр тул тухайн өрхийн бүртгэсэн хэрэглээний түүхэнд үндэслэн бүтээгдэхүүн ойролцоогоор хэзээ дуусахыг тооцож, урьдчилан сануулдаг.
 
-<p align="center">
-  <img src="frontend/public/icons/logo.png" width="150" alt="AHUI Logo">
-</p>
+### Асуудал
 
-## 1. Төслийн танилцуулга
+- Гэрт байгаа бүтээгдэхүүний үлдэгдлийг тогтмол санахад хүндрэлтэй.
+- Хэрэгцээтэй бүтээгдэхүүн дууссаны дараа мэдэх, эсвэл давхар худалдан авах тохиолдол гардаг.
+- Өрхийн худалдан авалт, төсвийг гараар бүртгэхэд цаг шаарддаг.
 
-AHUI нь айл өрхийн өдөр тутмын хэрэглээ, бүтээгдэхүүний нөөц, худалдан авалт болон төсвийг хиймэл оюун ухааны тусламжтайгаар удирдах систем юм.
+### Шийдэл
 
-Хэрэглэгч бүтээгдэхүүний үлдэгдлээ бүртгэж, дуусах дөхсөн бүтээгдэхүүний сануулга авах, худалдан авалтын жагсаалт үүсгэх, баримтын мэдээллийг AI ашиглан таних, өрхийн төсвөө хянах боломжтой.
+AHUI нь худалдан авалтын баримтыг AI-аар уншиж бүртгэх, бодит нөөцийг шинэчлэх, хэрэглээний хугацааг таамаглах, сануулга болон худалдан авалтын жагсаалт үүсгэх боломжийг нэгтгэнэ.
 
-## 2. Шийдвэрлэж буй асуудал
+## Үндсэн боломжууд
 
-Айл өрхүүд өдөр тутмын хэрэглээний бүтээгдэхүүнээ тогтмол хянадаггүйгээс дараах асуудлууд үүсдэг.
+| Боломж | Тайлбар |
+| --- | --- |
+| Өрхийн бүртгэл | Хэрэглэгчийн бүртгэл, өрхийн гишүүд, сарын төсөв |
+| Нөөцийн удирдлага | Бүтээгдэхүүний тоо хэмжээ, нэгж, үлдэгдэл шинэчлэх |
+| AI баримт уншилт | Зураг эсвэл PDF баримтаас бараа, үнэ, тоо хэмжээг ялган авах |
+| Худалдан авалтын баталгаажуулалт | Хэрэглэгч шалгаж баталсны дараа нөөц, худалдан авалтын түүх шинэчлэгдэх |
+| Хэрэглээний таамаглал | Өрх тус бүрийн бүтээгдэхүүний хэрэглээний түүхээс үлдсэн хугацааг тооцох |
+| Ухаалаг сануулга | Нөөц багассан болон дуусах дөхсөн бүтээгдэхүүнийг апп дотор харуулах |
+| Худалдан авалтын жагсаалт | Нөхөх шаардлагатай бүтээгдэхүүнийг эрэмбэлж санал болгох |
+| Төсвийн хяналт | Сарын зарцуулалт, үлдэгдэл төсөв, худалдан авалтын түүх |
+| AI Assistant | Өрхийн бодит мэдээлэлд үндэслэсэн монгол хэл дээрх зөвлөгөө |
 
-- Хэрэгцээт бүтээгдэхүүн гэнэт дуусах
-- Байгаа бүтээгдэхүүнээ давхар худалдан авах
-- Шаардлагагүй зардал гаргах
-- Өрхийн төсвөө тогтмол хянахад хүндрэлтэй байх
-- Худалдан авалтын мэдээллийг гараар бүртгэхэд цаг зарцуулах
-- Гэр бүлийн гишүүдийн худалдан авалтын мэдээлэл зөрөх
+Аппын үндсэн сануулга нь **in-app notification badge** хэлбэрээр ажиллана. Push notification нь төхөөрөмж, хөтчийн дэмжлэгээс хамаардаг нэмэлт боломж юм.
 
-AHUI нь эдгээр асуудлыг нэг системд нэгтгэн шийдвэрлэх зорилготой.
+## AI / Machine Learning
 
-## 3. Зорилтот хэрэглэгчид
+AHUI-д гурван өөр AI арга ашиглана.
 
-- Айл өрх, гэр бүл
-- Бие даан амьдардаг хүмүүс
-- Оюутнууд
-- Өрхийн төсөв болон хэрэглээгээ хянах хүсэлтэй хэрэглэгчид
+### 1. Өрхийн хэрэглээнд тохирсон дуусах хугацааны таамаглал
 
-## 4. Үндсэн боломжууд
+Өрхийн бүтээгдэхүүн тус бүрийн хэрэглээний бүртгэлээр өдөрт дунджаар зарцуулах хэмжээг тооцно. Historical Mean болон Linear Regression аргыг ашиглаж, хангалттай түүхтэй үед хугацааны дарааллыг хадгалсан шалгалтаар илүү тохирох аргыг сонгоно.
 
-| Функц | Тайлбар |
-|---|---|
-| Inventory Management | Бүтээгдэхүүний нөөц, үлдэгдэл бүртгэх |
-| Smart Reminders | Нөөц багасах, дуусах үед сануулах |
-| Consumption Prediction | Хэрэглээний түүхээр дуусах хугацааг ойролцоогоор тооцоолох |
-| Smart Shopping List | Хэрэгцээт бүтээгдэхүүний жагсаалтыг автоматаар үүсгэх |
-| Budget Management | Сарын төсөв, зарцуулалт, үлдэгдлийг хянах |
-| AI Receipt Scanner | Зураг болон PDF баримтаас мэдээлэл таних |
-| AI Assistant | Өрхийн мэдээлэлд үндэслэн зөвлөгөө боловсруулах |
-| ML Analytics | Давтан худалдан авалтын ангиллын шинжилгээ |
-| Family Sharing | Өрхийн мэдээллийг гэр бүлийн гишүүдтэй хуваалцах |
-| Push Notification | Төхөөрөмжид мэдэгдэл илгээх |
-| PWA | Утасны үндсэн дэлгэцэд апп хэлбэрээр суулгах |
+**Үндсэн тооцоо:**
 
-## 5. Ашигласан технологи
+`Таамаглах хоног = Сүүлд бүртгэсэн үлдэгдэл / Өдрийн хэрэглээний хурд`
 
-### Frontend
+Сүүлд үлдэгдэл бүртгэснээс хойш өнгөрсөн хугацааг мөн харгалзана. Түүх хангалтгүй бол тодорхой хугацаа зохиохгүй, бодит үлдэгдэлд суурилсан сануулгыг ашиглана. Таамаглал нь бодит нөөцийг автоматаар өөрчлөхгүй.
 
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- Axios
-- Recharts
-- Lucide React
-- Progressive Web App
+### 2. Давтан худалдан авалтын ML загвар
 
-### Backend
-
-- Python
-- FastAPI
-- Uvicorn
-- Pydantic
-- JWT Authentication
-- PyMongo
-- APScheduler
-- Web Push API
-
-### Database
-
-- MongoDB Atlas
-
-### Artificial Intelligence
-
-- Google Gemini API
-- Multimodal AI
-- Scikit-learn
-- Logistic Regression
-- Random Forest
-- Linear Regression
-- Pandas
-- NumPy
-- Joblib
-
-### Deployment
-
-- GitHub
-- Render — Backend
-- Vercel — Frontend
-
-## 6. Системийн архитектур
-
-```mermaid
-flowchart TD
-    U[User - Mobile / Desktop]
-    F[Next.js Frontend - Vercel]
-    B[FastAPI Backend - Render]
-    DB[(MongoDB Atlas)]
-    AI[Gemini API]
-    ML[Machine Learning Model]
-    N[Push Notification]
-
-    U --> F
-    F <--> B
-    B <--> DB
-    B <--> AI
-    B --> ML
-    B --> N
-    N --> U
-```
-
-Frontend нь REST API ашиглан backend-тэй холбогдоно. Backend нь өгөгдлийн боловсруулалт, хэрэглэгчийн баталгаажуулалт, AI үйлчилгээ болон бизнес логикийг хариуцна.
-
-## 7. AI Agent Workflow
-
-```mermaid
-flowchart TD
-    A[Household Data]
-    B[Inventory Analysis]
-    C[Consumption Analysis]
-    D[Budget Analysis]
-    E[Shopping List]
-    F[Gemini AI Agent]
-    G[Personalized Recommendation]
-    H[User Decision]
-
-    A --> B
-    A --> C
-    A --> D
-    B --> E
-    C --> E
-    B --> F
-    C --> F
-    D --> F
-    E --> F
-    F --> G
-    G --> H
-```
-
-AI Agent нь өрхийн бүтээгдэхүүний үлдэгдэл, хэрэглээний түүх, төсөв болон худалдан авалтын жагсаалтыг нэгтгэн боловсруулж, хэрэглэгчид тохирсон зөвлөгөө өгнө.
-
-AI нь хэрэглэгчийн өмнөөс автоматаар худалдан авалт хийхгүй.
-
-## 8. AI Receipt Scanner
-
-```mermaid
-flowchart TD
-    A[Upload Image or PDF]
-    B[Gemini Multimodal AI]
-    C[Structured JSON]
-    D[User Review]
-    E{Confirm}
-    F[Update Inventory]
-    G[Record Purchase]
-    H[Update Budget]
-
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    E -->|Yes| F
-    E -->|Yes| G
-    G --> H
-    E -->|Edit| D
-```
-
-Баримтаас дараах мэдээллийг танина.
-
-- Дэлгүүрийн нэр
-- Худалдан авалтын огноо
-- Бүтээгдэхүүний нэр
-- Тоо хэмжээ
-- Хэмжих нэгж
-- Нэгж үнэ
-- Нийт үнэ
-
-Хэрэглэгч AI-ийн таньсан мэдээллийг шалгаж, засварлан баталгаажуулсны дараа өгөгдлийн санд хадгална.
-
-## 9. Dataset
-
-### Groceries Dataset
-
-Эх сурвалж:
-
-https://www.kaggle.com/datasets/heeraldedhia/groceries-dataset
+Instacart Market Basket Analysis өгөгдөл дээр Historical Mean, Linear Regression болон Random Forest Regressor аргуудыг харьцуулсан.
 
 | Үзүүлэлт | Утга |
-|---|---:|
-| Нийт мөр | 38,765 |
-| Багана | 3 |
-| Хэрэглэгч | 3,898 |
-| Бүтээгдэхүүний төрөл | 167 |
-| Missing values | 0 |
-| Duplicate rows | 759 |
-| Цэвэрлэсний дараах мөр | 38,006 |
+| --- | ---: |
+| Хэрэглэгч | 5,000 |
+| Захиалга | 137,619 |
+| Бүтээгдэхүүний мөр | 1,382,289 |
+| Сургалтын мөр | 642,780 |
+| Тестийн мөр | 30,632 |
 
-Ашигласан баганууд:
+| Загвар | MAE (хоног) ↓ | RMSE (хоног) ↓ | R² ↑ |
+| --- | ---: | ---: | ---: |
+| Historical Mean | 28.74 | 50.65 | -0.4154 |
+| Linear Regression | 23.12 | 41.85 | 0.0341 |
+| **Random Forest** | **22.17** | **41.00** | **0.0726** |
 
-- Member_number
-- Date
-- itemDescription
+Random Forest нь энэ туршилтад хамгийн бага MAE үзүүлсэн бөгөөд Historical Mean-ээс MAE ойролцоогоор 23% бага байна.
 
-### Instacart-derived Dataset
+**Хязгаарлалт:** Instacart нь бодит хэрэглэж дууссан хугацаа бус, давтан худалдан авалтын интервалыг агуулдаг. Иймээс энэхүү загварын гаралтыг тухайн өрхийн бүтээгдэхүүн дуусах хугацаатай адилтгахгүй. R² бага байгаа нь таамаглалын нарийвчлалыг цаашид сайжруулах шаардлагатайг харуулна. Загваруудын тестийн харьцуулалт нь CP2-ийн урьдчилсан үнэлгээ бөгөөд загвар сонголтыг бие даасан шинэ тестээр баталгаажуулах шаардлагатай.
 
-Файл: `data_test_des.csv`
+### 3. Generative AI
 
-| Үзүүлэлт | Утга |
-|---|---:|
-| Нийт мөр | 124,056 |
-| Цэвэрлэсний дараах багана | 9 |
-| Хэрэглэгч | 15,000 |
-| Бүтээгдэхүүн | 18,195 |
-| Missing values | 0 |
-| Duplicate rows | 0 |
+Google Gemini multimodal API ашиглан:
 
-Ашигласан үндсэн feature:
+- Баримтын зураг/PDF-ээс бүтэцтэй мэдээлэл гаргаж авах.
+- Нөөц, сануулга, худалдан авалтын жагсаалт болон төсвийн мэдээлэлд тулгуурлан зөвлөгөө өгөх.
+- Мэдээлэл байхгүй үед үнэ, хугацаа зохиохгүй байх заавар ашиглах.
 
-- department
-- order_number
-- product_id
+CP2-ийн өмнөх GenAI туршилтаар 20 кейсийг ажиллуулсан: 10 баримтын кейс, 10 AI зөвлөгөөний кейс. Үүнээс үндсэн шалгуурыг 20/20, хатуу шалгуурыг 19/20 хангасан. Баримтын тестэд зохиомол жишээнүүд ашигласан тул энэ нь бодит зах зээлийн баримтын нийтлэг нарийвчлалын баталгаа биш.
 
-Target variable:
+## Өгөгдлийн эх сурвалж
 
-- reordered
+| Өгөгдөл | Зорилго |
+| --- | --- |
+| [Instacart Market Basket Analysis](https://huggingface.co/datasets/attik/Instacart-Market-Basket-Analysis) | Давтан худалдан авалтын интервалын загвар сургах |
+| [Groceries Dataset](https://www.kaggle.com/datasets/heeraldedhia/groceries-dataset) | Худалдан авалтын өгөгдлийн нэмэлт туршилт |
+| Өрхийн өөрийн хэрэглээний түүх (MongoDB) | Хувьчилсан хэрэглээний хурд болон үлдсэн хугацааг тооцох |
 
-Боловсруулсан CSV файлын анхны эх сурвалж болон түгээх лицензийг нэмэлтээр баталгаажуулах шаардлагатай.
+Instacart-ийн эх өгөгдөл: [Kaggle competition](https://www.kaggle.com/competitions/basket-analysis). Дээрх mirror-оос өгөгдөл татахын өмнө ашиглалтын нөхцөлийг шалгана.
 
-## 10. Machine Learning
+## Технологийн стек
 
-### Experiment 1 — Purchase Interval Regression
+| Хэсэг | Технологи |
+| --- | --- |
+| Frontend | Next.js, React, TypeScript, Tailwind CSS |
+| Backend | Python, FastAPI |
+| Database | MongoDB Atlas |
+| Machine Learning | scikit-learn, pandas, NumPy, joblib |
+| Generative AI | Google Gemini API |
+| Deployment | Vercel (frontend), Render (backend) |
 
-Бүтээгдэхүүнийг дахин худалдан авах хүртэлх хугацааг таамаглах зорилгоор дараах загваруудыг туршсан.
+## Системийн архитектур
 
-- Baseline model
-- Linear Regression
-- Random Forest Regressor
+```mermaid
+flowchart TD
+    U[Хэрэглэгч] --> F[Next.js frontend]
+    F -->|REST API| B[FastAPI backend]
+    B --> D[(MongoDB Atlas)]
+    B --> C[Өрхийн хэрэглээний таамаглал]
+    B --> M[Random Forest repurchase model]
+    B --> G[Gemini AI]
+    C --> R[Сануулга ба худалдан авалтын жагсаалт]
+    R --> F
+```
 
-Анхны туршилтын үр дүн:
-
-| Model | MAE | RMSE | R² |
-|---|---:|---:|---:|
-| Baseline | 63.21 | 73.31 | -0.1887 |
-| Linear Regression | 61.43 | 75.13 | -0.2483 |
-| Random Forest | 60.73 | 74.14 | -0.2156 |
-
-Өгөгдлийн хэрэглээний түүх хангалтгүй, таамаглалын алдаа өндөр байсан тул уг regression загварыг үндсэн сануулгын системд ашиглаагүй.
-
-Үүний оронд бодит бүтээгдэхүүний үлдэгдэл болон хэрэглээний түүхэд суурилсан статистик тооцооллыг ашигласан.
-
-### Experiment 2 — Reorder Classification
-
-Бүтээгдэхүүн тухайн худалдан авалтад давтан худалдан авсан бүтээгдэхүүн мөн эсэхийг ангилах зорилгоор Logistic Regression болон Random Forest Classifier загваруудыг туршсан.
-
-Validation үр дүн:
-
-| Model | Accuracy | F1-score | ROC-AUC |
-|---|---:|---:|---:|
-| Baseline | 60.56% | 75.44% | 0.5000 |
-| Logistic Regression | 66.06% | 74.22% | 0.6982 |
-| Random Forest | 60.62% | 75.46% | 0.6854 |
-
-ROC-AUC үзүүлэлтэд үндэслэн Logistic Regression загварыг сонгосон.
-
-### Final Test Results
-
-| Metric | Result |
-|---|---:|
-| Accuracy | 65.33% |
-| Precision | 67.26% |
-| Recall | 80.44% |
-| F1-score | 73.26% |
-| ROC-AUC | 0.7018 |
-| Test samples | 25,054 |
-
-Уг загварыг ML Analytics хэсэгт ашигласан. Энэ нь хэрэглэгчийн ирээдүйн худалдан авалтыг шууд таамаглах бус, dataset-д суурилсан давтан худалдан авалтын ангиллын шинжилгээ юм.
-
-## 11. Хэрэглээний хугацааны тооцоолол
-
-Бүтээгдэхүүний хэрэглээний түүхээс өдрийн дундаж хэрэглээг тооцоолно.
-
-$$C_{daily}=\frac{\sum_{i=1}^{n}C_i}{D}$$
-
-Бүтээгдэхүүн дуусах хүртэлх ойролцоох хугацаа:
-
-$$T_{remaining}=\frac{Q_{remaining}}{C_{daily}}$$
-
-Энд:
-
-- C — Хэрэглэсэн бүтээгдэхүүний хэмжээ
-- D — Ажигласан хоног
-- Q — Бүтээгдэхүүний үлдэгдэл
-- T — Үлдсэн хоног
-
-Хэрэглээний түүх хангалтгүй үед систем тодорхой хугацаа таамаглахгүй бөгөөд бүтээгдэхүүний үлдэгдэлд үндэслэн сануулга өгнө.
-
-## 12. Generative AI Evaluation
-
-Gemini AI-ийн ажиллагааг нийт 20 нөхцөлөөр туршсан.
-
-| Үзүүлэлт | AI Agent | Receipt AI |
-|---|---:|---:|
-| Нийт тест | 10 | 10 |
-| Амжилттай ажилласан | 10 | 10 |
-| Execution rate | 100% | 100% |
-| Дундаж хариу өгөх хугацаа | 4.22 сек | 3.63 сек |
-
-Туршилтаар дараах чадваруудыг шалгасан.
-
-- Нөөцийн мэдээлэл боловсруулах
-- Төсвийн хэтрэлтийг анхааруулах
-- Хэрэгцээт бүтээгдэхүүнийг эрэмбэлэх
-- Мэдээлэл хангалтгүй үед утга зохиохгүй байх
-- Prompt injection-ийн туршилтын зааврыг үл хэрэгсэх
-- Монгол болон Англи баримт таних
-- PDF болон зураг боловсруулах
-- Бутархай жин, олон ширхэг бүтээгдэхүүн таних
-- Баримт биш зургийг ялгах
-
-Receipt AI-ийн үнэлгээнд зохиомол туршилтын баримт ашигласан. Туршилтын үр дүн нь бодит хэрэглээний бүх нөхцөлд ижил гүйцэтгэл үзүүлэх баталгаа биш юм.
-
-## 13. Database Structure
-
-| Collection | Зориулалт |
-|---|---|
-| users | Хэрэглэгчийн мэдээлэл |
-| households | Өрхийн мэдээлэл |
-| products | Бүтээгдэхүүний нөөц |
-| purchases | Худалдан авалтын түүх |
-| receipts | Баримтын мэдээлэл |
-| budgets | Төсвийн мэдээлэл |
-| reminders | Сануулгын өгөгдөл |
-| shopping_list | Худалдан авалтын жагсаалтын өгөгдөл |
-| consumption_history | Хэрэглээний түүх |
-| invitations | Өрхийн гишүүний урилга |
-| push_subscriptions | Push notification бүртгэл |
-| notification_logs | Мэдэгдлийн түүх |
-
-Зарим мэдээлэл, тухайлбал сануулга, худалдан авалтын жагсаалт болон сарын төсвийн үлдэгдлийг backend дээр динамикаар тооцоолдог.
-
-## 14. Project Structure
+## Төслийн бүтэц
 
 ```text
 AHUI/
 ├── backend/
 │   ├── main.py
 │   ├── database.py
-│   ├── scheduler.py
-│   ├── requirements.txt
-│   ├── models/
 │   ├── routers/
 │   ├── services/
-│   └── evaluation/
+│   ├── models/
+│   ├── evaluation/
+│   ├── test_api.py
+│   └── requirements.txt
 ├── frontend/
 │   ├── public/
 │   ├── src/
 │   │   ├── app/
-│   │   ├── components/
-│   │   └── lib/
+│   │   └── components/
 │   └── package.json
-├── data/
-│   ├── Groceries_dataset.csv
-│   └── data_test_des.csv
 ├── ml/
 │   ├── AHUI_EDA.ipynb
-│   ├── ahui_classifier.pkl
-│   └── ahui_model.pkl
-├── docs/
-├── .gitignore
+│   ├── train_repurchase.py
+│   └── cp2_instacart/
+├── data/
 └── README.md
 ```
 
-## 15. Installation and Setup
+## Local орчинд ажиллуулах
 
-### Clone repository
+### 1. Repository татах
 
 ```bash
 git clone https://github.com/grlmaa06/AHUI.git
 cd AHUI
 ```
 
-### Backend setup
+### 2. Backend
+
+Python болон MongoDB Atlas шаардлагатай.
 
 ```bash
 cd backend
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-`backend/.env` файл үүсгэнэ.
-
-```env
-MONGODB_URI=your_mongodb_uri
-DATABASE_NAME=ahui
-JWT_SECRET=your_jwt_secret
-GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=gemini-3.5-flash-lite
-ALLOWED_ORIGINS=http://localhost:3000
-VAPID_PRIVATE_KEY=private_key.pem
-VAPID_PUBLIC_KEY=public_key.pem
-VAPID_SUBJECT=mailto:your_email
-```
-
-Push notification ашиглахын тулд VAPID түлхүүр үүсгэнэ.
-
-```bash
-vapid --gen
-```
-
-Backend ажиллуулах:
+`backend/.env` файл үүсгэж MongoDB connection URI, нэвтрэлтийн нууц түлхүүр, зөвшөөрөгдсөн frontend origin болон Gemini API тохиргоогоо хийнэ. Хувьсагчийн нэрийг тухайн хувилбарын `database.py`, `main.py`, `services/auth_service.py` болон `services/gemini_service.py` файлуудаас шалгана. Gemini-д `GEMINI_API_KEY`, `GEMINI_MODEL` ашиглана.
 
 ```bash
 python -m uvicorn main:app --reload
 ```
 
-Backend URL:
+Backend: http://127.0.0.1:8000
+API documentation: http://127.0.0.1:8000/docs
 
-http://localhost:8000
+### 3. Frontend
 
-Swagger API documentation:
-
-http://localhost:8000/docs
-
-### Frontend setup
-
-Шинэ terminal нээнэ.
+Шинэ terminal нээгээд AHUI үндсэн хавтаснаас:
 
 ```bash
 cd frontend
 npm install
-```
-
-`frontend/.env.local` файл үүсгэнэ.
-
-```env
-NEXT_PUBLIC_API_URL=http://localhost:8000
-```
-
-Frontend ажиллуулах:
-
-```bash
 npm run dev
 ```
 
-Frontend URL:
+Frontend-ийн API base URL тохиргоог backend-ийн URL-тай тааруулна (хувьсагчийн нэрийг `src/lib/api.ts` файлаас шалгана).
 
-http://localhost:3000
+Web app: http://localhost:3000
 
-### Notification Scheduler
+### 4. ML загвар дахин сургах (шаардлагатай үед)
 
-Backend-ийн virtual environment-ийг идэвхжүүлсэн тусдаа terminal дээр:
+`data/` дотор дараах Instacart CSV файлуудыг байрлуулна.
+
+- `orders.csv`
+- `order_products__prior.csv`
+- `order_products__train.csv`
+- `products.csv`
+
+AHUI үндсэн хавтаснаас Python virtual environment идэвхжүүлсний дараа:
 
 ```bash
-python scheduler.py
+python -m pip install pandas numpy scikit-learn matplotlib joblib
+python ml/train_repurchase.py --data data --mode instacart --out ml/cp2_instacart
 ```
 
-## 16. API Endpoints
+Сургалтын үр дүн: model artifact (.pkl), metrics.json, metrics.csv болон evaluation.png. Model artifact-ыг сургасан scikit-learn хувилбартай нийцтэй орчинд ачаална.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | /users/register | Хэрэглэгч бүртгэх |
-| POST | /users/login | Нэвтрэх |
-| GET | /households | Өрхийн мэдээлэл |
-| POST | /households | Өрх үүсгэх |
-| GET | /products | Бүтээгдэхүүний жагсаалт |
-| POST | /products | Бүтээгдэхүүн нэмэх |
-| PATCH | /products/{id} | Үлдэгдэл шинэчлэх |
-| GET | /reminders | Сануулга |
-| GET | /shopping-list | Худалдан авалтын жагсаалт |
-| POST | /purchases | Худалдан авалт бүртгэх |
-| GET | /budgets | Төсвийн мэдээлэл |
-| POST | /receipts/scan | AI баримт таних |
-| POST | /receipts/{id}/confirm | Баримт баталгаажуулах |
-| POST | /agent/analyze | AI зөвлөгөө |
-| POST | /ml/analyze | ML шинжилгээ |
-| GET | /ml/metrics | ML үнэлгээ |
-| POST | /family/invite | Гишүүн урих |
-| POST | /family/join | Өрхөд нэгдэх |
-| POST | /notifications/subscribe | Мэдэгдэл бүртгэх |
+## Туршилт
 
-## 17. Testing
+Backend ажиллаж байгаа үед `backend/` дотроос:
 
 ```bash
-cd backend
-source .venv/bin/activate
-
 python test_api.py
-python evaluation/test_agent.py
-python evaluation/test_receipts.py
+python evaluation/test_personalized_flow.py
 ```
 
-API integration test ажиллуулах үед backend сервер ассан байх шаардлагатай. Receipt evaluation ажиллуулахын өмнө туршилтын файлуудыг `evaluation/receipts/` дотор байршуулна.
+API-ийн ажиллах байдлыг Swagger UI дээр шалгаж болно. Personalization flow test нь гадаад сервисийн simulation/mock ашиглах тул production end-to-end туршилтыг орлохгүй.
 
-## 18. Security and AI Ethics
+## Demo flow
 
-- Хэрэглэгчийн нууц үгийг hash хэлбэрээр хадгална.
-- JWT authentication ашиглана.
-- Өрхийн мэдээлэлд зөвшөөрөлтэй гишүүд хандана.
-- API key болон database credentials-ийг environment variables-д хадгална.
-- AI-ийн таньсан баримтыг хэрэглэгч баталгаажуулна.
-- AI хэрэглэгчийн өмнөөс автоматаар худалдан авалт хийхгүй.
-- Мэдээлэл хангалтгүй үед тодорхой бус үр дүнг тэмдэглэнэ.
-- AI зөвлөгөө нь хэрэглэгчийн шийдвэрийг орлохгүй.
-- Dataset болон баримтын мэдээллийг ашиглахдаа хувийн мэдээллийн хамгаалалтыг харгалзана.
+1. Хэрэглэгч нэвтэрч, өрхийн мэдээллээ бүртгэнэ.
+2. Худалдан авалтын баримтаа AI-аар уншуулж, мэдээллийг баталгаажуулна.
+3. Бүтээгдэхүүний үлдэгдлээ ашиглалтын явцад шинэчилнэ.
+4. Хэрэглээний түүх цугласнаар таамаглал, сануулгыг харна.
+5. Худалдан авах жагсаалт, төсөв болон AI зөвлөгөөг шалгана.
 
-## 19. Deployment
+## Хөгжүүлэлтийн төлөв
 
-| Service | Platform |
-|---|---|
-| Frontend | Vercel |
-| Backend | Render |
-| Database | MongoDB Atlas |
-| AI | Google Gemini API |
+**Checkpoint 2:** ML model сургалт, үнэлгээ болон веб аппын MVP хөгжүүлэлт.
 
-Backend:
+Дараагийн шат:
+- Бодит өрхийн хэрэглээний өгөгдөл цуглуулж, таамаглалын нарийвчлалыг үнэлэх.
+- Бодит баримтын төрөл, дэлгүүрүүдээр OCR үнэлгээг өргөтгөх.
+- Хэрэглэгчийн туршилт хийж, бүтээгдэхүүний бизнес загварыг баталгаажуулах.
 
-https://ahui.onrender.com
+## Аюулгүй байдал
 
-API Documentation:
-
-https://ahui.onrender.com/docs
-
-Frontend:
-
-Vercel production URL
-
-## 20. Limitations and Future Development
-
-Одоогийн хязгаарлалтууд:
-
-- Хэрэглэгч бүтээгдэхүүний үлдэгдлээ шинэчлэх шаардлагатай.
-- Хэрэглээний хугацааны тооцоололд хангалттай түүх шаардлагатай.
-- AI баримт танихад алдаа гарах боломжтой.
-- ML загварын өгөгдөл Монголын өрхийн хэрэглээг бүрэн төлөөлөхгүй.
-- Render Free серверийн эхний хүсэлт удаашрах боломжтой.
-- Автомат мэдэгдлийн scheduler-ийн production deployment нэмэлт тохиргоо шаардлагатай.
-
-Цаашдын хөгжүүлэлт:
-
-- Barcode scanner
-- Voice assistant
-- Монголын хэрэглээний dataset бүрдүүлэх
-- Бүтээгдэхүүний үнийн харьцуулалт
-- Хувь хэрэглэгчид тохирсон AI таамаглал
-- Дэлгүүрийн системтэй интеграц хийх
-- Автомат мэдэгдлийн production ажиллагааг сайжруулах
-
-## 21. Team
-
-AI Academy Changemakers 2026
-
-Team 22 — Өдөр тутмын амьдрал, айл өрхөд туслах AI
-
-Project: AHUI — AI-powered Smart Living
+API key, MongoDB URI, нууц түлхүүр, `.env`, private key болон хувийн мэдээлэл GitHub repository-д оруулахгүй. Том хэмжээтэй raw dataset-ийг Git-д хадгалахгүйгээр эх сурвалжаас татаж ашиглана.
 
 ---
 
-**AHUI — Ухаалаг хэрэглээ, хэмнэлттэй амьдрал.**
+<div align="center">
+  <strong>AHUI · Smart living, better everyday.</strong><br>
+  AI Academy Changemakers — Team 22, 2026
+</div>
