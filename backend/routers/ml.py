@@ -111,3 +111,74 @@ def metrics(
             "product_id"
         ]
     }
+    
+    
+from pathlib import Path
+from functools import lru_cache
+import json
+import joblib
+import pandas as pd
+
+
+CP2_PATH = (
+    Path(__file__).resolve().parents[2]
+    / "ml"
+    / "cp2_instacart"
+)
+
+
+@lru_cache(maxsize=1)
+def load_repurchase_model():
+    return joblib.load(
+        CP2_PATH / "random_forest.pkl"
+    )
+
+
+class RepurchaseRequest(BaseModel):
+    prior_mean: float = Field(ge=0)
+    prior_last: float = Field(ge=0)
+    prior_std: float = Field(ge=0)
+    prior_gap_count: int = Field(ge=1)
+    shopping_mean: float = Field(ge=0)
+    basket_mean: float = Field(gt=0)
+    order_number: int = Field(ge=2)
+    aisle_id: int = Field(gt=0)
+    department_id: int = Field(gt=0)
+
+
+@router.post("/repurchase")
+def predict_repurchase(
+    request: RepurchaseRequest,
+    user: dict = Depends(get_current_user)
+):
+    model = load_repurchase_model()
+
+    df = pd.DataFrame([
+        request.model_dump()
+    ])
+
+    df = df[list(model.feature_names_in_)]
+
+    days = max(
+        0.0,
+        float(model.predict(df)[0])
+    )
+
+    return {
+        "model": "Random Forest",
+        "dataset": "Instacart",
+        "prediction_type": "repurchase_interval",
+        "predicted_days": round(days, 1),
+        "meaning": "Давтан худалдан авалт хүртэлх таамагласан хугацаа"
+    }
+
+
+@router.get("/repurchase/metrics")
+def repurchase_metrics(
+    user: dict = Depends(get_current_user)
+):
+    with open(
+        CP2_PATH / "metrics.json",
+        encoding="utf-8"
+    ) as file:
+        return json.load(file)

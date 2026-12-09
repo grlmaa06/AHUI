@@ -1,0 +1,44 @@
+{
+  "dataset": "instacart",
+  "users": 5000,
+  "orders": 137619,
+  "product_rows": 1382289,
+  "train_rows": 642780,
+  "test_rows": 30632,
+  "train_users": 4988,
+  "test_users": 4644,
+  "features": [
+    "prior_mean",
+    "prior_last",
+    "prior_std",
+    "prior_gap_count",
+    "shopping_mean",
+    "basket_mean",
+    "order_number",
+    "aisle_id",
+    "department_id"
+  ],
+  "best_by_test_MAE": "Random Forest",
+  "metrics": [
+    {
+      "model": "Historical Mean",
+      "MAE_days": 28.739250733789163,
+      "RMSE_days": 50.65479880412215,
+      "R2": -0.41538116512927425
+    },
+    {
+      "model": "Linear Regression",
+      "MAE_days": 23.118953664960742,
+      "RMSE_days": 41.84590862110108,
+      "R2": 0.03408651933942208
+    },
+    {
+      "model": "Random Forest",
+      "MAE_days": 22.16668731314532,
+      "RMSE_days": 41.00287378454119,
+      "R2": 0.07261340233676661
+    }
+  ],
+  "evaluation_scope": "Observed repeat purchases with at least one prior interval; last observable user order held out.",
+  "warning": "Test comparison is descriptive, not independent confirmation of model selection. Repurchase interval is not depletion."
+}

@@ -26,6 +26,11 @@ interface ConsumptionPrediction {
   estimated_days_remaining: number | null;
   estimated_empty_date: string | null;
   prediction_status: string;
+  prediction_method?: string | null;
+  observed_days?: number | null;
+  validation_samples?: number;
+  validation_mae_baseline?: number | null;
+  validation_mae_linear?: number | null;
 }
 
 interface Product {
@@ -40,6 +45,27 @@ interface Product {
   remaining_percentage: number;
   status: string;
   consumption_prediction?: ConsumptionPrediction;
+}
+
+function hasUpcomingPrediction(product: Product) {
+  const p = product.consumption_prediction;
+  return product.quantity > 0 && p?.prediction_status === "estimated" &&
+    p.estimated_days_remaining != null &&
+    Number.isFinite(p.estimated_days_remaining) && p.estimated_days_remaining <= 3;
+}
+
+function formatForecastDate(value: string | null) {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date.toLocaleDateString("mn-MN", {
+    timeZone: "Asia/Ulaanbaatar", year: "numeric", month: "short", day: "numeric",
+  });
+}
+
+function predictionMethodLabel(method?: string | null) {
+  if (method === "linear_regression") return "Linear Regression";
+  if (method === "historical_mean") return "Хэрэглээний түүхийн дундаж";
+  return "Өрхийн хэрэглээний тооцоолол";
 }
 
 const categories = [
@@ -307,6 +333,8 @@ export default function InventoryPage() {
     (product) => product.status === "empty"
   ).length;
 
+  const upcomingProducts = products.filter(hasUpcomingPrediction).length;
+
   // Хайлт болон шүүлтүүр
 
   const filteredProducts = products.filter((product) => {
@@ -317,7 +345,8 @@ export default function InventoryPage() {
       product.category.toLowerCase().includes(query);
 
     const matchesFilter =
-      filter === "all" || product.status === filter;
+      filter === "all" ||
+      (filter === "upcoming" ? hasUpcomingPrediction(product) : product.status === filter);
 
     return matchesSearch && matchesFilter;
   });
@@ -472,6 +501,17 @@ export default function InventoryPage() {
 
       </section>
 
+      {upcomingProducts > 0 && (
+        <section className="bg-[#e8ece3] rounded-2xl p-4 mb-4 flex items-center gap-3">
+          <Clock size={24} className="shrink-0 text-[#293d34]" />
+          <div className="flex-1 min-w-0">
+            <p className="font-bold text-sm">{upcomingProducts} бүтээгдэхүүн 3 хоногт дуусах төлөвтэй</p>
+            <p className="text-xs text-gray-600 mt-1">Танай өрхийн бүртгэсэн хэрэглээнд тулгуурласан тооцоо. Үлдэгдлээ шалгаарай.</p>
+          </div>
+          <button className="text-xs font-bold underline shrink-0" onClick={() => setFilter("upcoming")}>Харах</button>
+        </section>
+      )}
+
       {/* Search */}
 
       <div className="bg-white rounded-2xl flex items-center gap-3 px-4 py-3 mb-4">
@@ -506,6 +546,7 @@ export default function InventoryPage() {
           { label: "Хангалттай", value: "normal" },
           { label: "Багассан", value: "low" },
           { label: "Дууссан", value: "empty" },
+          { label: "Удахгүй дуусах", value: "upcoming" },
         ].map((item) => (
           <button
             key={item.value}
@@ -654,75 +695,65 @@ export default function InventoryPage() {
 
             </div>
 
-            {/* Consumption Prediction */}
-
-            {product.consumption_prediction && (
+            {/* Personalized consumption prediction */}
+            {product.consumption_prediction ? (
               <div className="bg-[#e8ece3] rounded-xl p-4 mt-4">
-
                 <div className="flex items-center gap-2">
-
-                  <Clock size={17} />
-
-                  <p className="text-xs font-bold text-[#293d34]">
-                    ХЭРЭГЛЭЭНИЙ ТООЦООЛОЛ
-                  </p>
-
+                  <Clock size={17} className="shrink-0" />
+                  <p className="text-xs font-bold text-[#293d34]">ӨРХИЙН ХУВЬЧИЛСАН ТААМАГЛАЛ</p>
                 </div>
 
-                {product.consumption_prediction
-                  .prediction_status === "empty" ? (
-
-                  <p className="text-sm text-amber-700 mt-2">
-                    Бүтээгдэхүүн дууссан байна.
-                  </p>
-
-                ) : product.consumption_prediction
-                    .prediction_status === "estimated" ? (
-
+                {product.consumption_prediction.prediction_status === "empty" ? (
+                  <p className="text-sm text-red-700 mt-2">Бүртгэгдсэн нөөц дууссан байна.</p>
+                ) : product.consumption_prediction.prediction_status === "estimated" &&
+                    product.consumption_prediction.estimated_days_remaining != null ? (
                   <>
-                    <p className="text-2xl font-bold mt-2">
-                      {
-                        product.consumption_prediction
-                          .estimated_days_remaining
-                      }{" "}
-                      хоног
-                    </p>
+                    <div className="mt-3">
+                      {product.consumption_prediction.estimated_days_remaining <= 0 ? (
+                        <p className="text-lg font-bold text-amber-800">Дууссан байж болзошгүй</p>
+                      ) : (
+                        <p className="text-2xl font-bold text-[#293d34]">
+                          {product.consumption_prediction.estimated_days_remaining} хоног
+                        </p>
+                      )}
+                      {hasUpcomingPrediction(product) && (
+                        <p className="text-xs font-medium text-amber-800 mt-2">Удахгүй дуусах төлөвтэй. Бодит үлдэгдлээ шалгана уу.</p>
+                      )}
+                    </div>
 
+                    {product.consumption_prediction.estimated_empty_date && (
+                      <p className="text-xs text-gray-600 mt-2">
+                        Таамагласан дуусах огноо: {formatForecastDate(product.consumption_prediction.estimated_empty_date) || "Тодорхойгүй"}
+                      </p>
+                    )}
+                    {product.consumption_prediction.average_daily_consumption != null && (
+                      <p className="text-xs text-gray-600 mt-2">
+                        Өдрийн тооцоолсон хэрэглээ: {formatQuantity(product.consumption_prediction.average_daily_consumption)} {unitLabels[product.unit] || product.unit}
+                      </p>
+                    )}
                     <p className="text-xs text-gray-600 mt-2">
-                      Өдрийн дундаж хэрэглээ:{" "}
-                      {
-                        product.consumption_prediction
-                          .average_daily_consumption
-                      }{" "}
-                      {unitLabels[product.unit] ||
-                        product.unit}
+                      Арга: <strong>{predictionMethodLabel(product.consumption_prediction.prediction_method)}</strong>
                     </p>
-
                     <p className="text-xs text-gray-500 mt-2">
-                      Өмнөх хэрэглээнд үндэслэсэн
-                      ойролцоо тооцоолол.
+                      Хэрэглээний бүртгэл: {product.consumption_prediction.history_count}
+                      {product.consumption_prediction.observed_days != null &&
+                        " · Ажигласан хугацаа: " + product.consumption_prediction.observed_days + " хоног"}
                     </p>
+                    <p className="text-xs text-gray-500 mt-2 leading-relaxed">Энэ бол танай өрхийн бүртгэлд тулгуурласан ойролцоо прогноз; нөөцийг автоматаар өөрчлөхгүй.</p>
                   </>
-
                 ) : (
-
                   <>
-                    <p className="text-sm mt-2">
-                      Хэрэглээний мэдээлэл цуглуулж байна...
-                    </p>
-
-                    <p className="text-xs text-gray-500 mt-2">
-                      Бүртгэгдсэн хэрэглээ:{" "}
-                      {
-                        product.consumption_prediction
-                          .history_count
-                      }
+                    <p className="text-sm font-medium mt-2">Хэрэглээний мэдээлэл цуглуулж байна...</p>
+                    <p className="text-xs text-gray-500 mt-2">Бүртгэгдсэн хэрэглээ: {product.consumption_prediction.history_count}</p>
+                    <p className="text-xs text-gray-600 mt-2 leading-relaxed">
+                      Ихэвчлэн дор хаяж 3 өөр хугацааны хэрэглээний бүртгэл, 3 хоногийн ажиглалт хэрэгтэй.
+                      Үлдэгдлээ тогтмол шинэчилж таамаглалаа сайжруулаарай.
                     </p>
                   </>
-
                 )}
-
               </div>
+            ) : (
+              <p className="text-xs text-gray-500 mt-4">Хэрэглээний таамаглалын мэдээлэл одоогоор байхгүй.</p>
             )}
 
             {/* Quick Update */}

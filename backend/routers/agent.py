@@ -9,8 +9,8 @@ from routers.products import (
 )
 
 from routers.budgets import get_budget
-from routers.reminders import get_reminders
-from routers.shopping_list import get_shopping_list
+from routers.reminders import build_reminders
+from routers.shopping_list import build_shopping_list
 
 router = APIRouter(
     prefix="/agent",
@@ -39,15 +39,9 @@ def analyze_household(
         user
     )
 
-    reminders = get_reminders(
-        household_id,
-        user
-    )
-
-    shopping = get_shopping_list(
-        household_id,
-        user
-    )
+    # Reuse the same authenticated product snapshot and its predictions.
+    reminders = build_reminders(products)
+    shopping = build_shopping_list(products, budget, reminders)
 
     context = {
 
@@ -86,7 +80,15 @@ def analyze_household(
             "estimated_total"
         ],
 
-        "within_budget": shopping["within_budget"]
+        "within_budget": (
+            shopping["within_budget"]
+            if shopping["budget_estimate_complete"]
+            else False if not shopping["within_budget"] else None
+        ),
+        "budget_estimate_complete": shopping["budget_estimate_complete"],
+        "unknown_price_items": shopping["unknown_price_items"],
+        "prediction_source": "household_consumption_history",
+        "inventory_quantity_meaning": "last_recorded_stock_not_live"
     }
 
     try:

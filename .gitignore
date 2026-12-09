@@ -25,3 +25,8 @@ out/
 
 # Logs
 *.log
+
+data/order_products__prior.csv
+data/order_products__train.csv
+data/orders.csv
+ml/cp2_instacart/train_features.csv

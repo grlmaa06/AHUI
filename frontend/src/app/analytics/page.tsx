@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import {
@@ -47,8 +47,127 @@ interface Metrics {
   roc_auc: number;
 }
 
+interface RegressionMetric {
+  model: string;
+  MAE_days: number;
+  RMSE_days: number;
+  R2: number;
+}
+
+interface RepurchaseMetrics {
+  dataset: string;
+  users: number;
+  orders: number;
+  product_rows: number;
+  train_rows: number;
+  test_rows: number;
+  features: string[];
+  metrics: RegressionMetric[];
+  best_by_test_MAE: string;
+}
+
+interface RepurchaseResult {
+  model: string;
+  dataset: string;
+  prediction_type: string;
+  predicted_days: number;
+}
+
+const exampleFeatures = {
+  prior_mean: "8",
+  prior_last: "7",
+  prior_std: "2",
+  prior_gap_count: "4",
+  shopping_mean: "5",
+  basket_mean: "12",
+  order_number: "15",
+  aisle_id: "84",
+  department_id: "16",
+};
+
+type FeatureKey = keyof typeof exampleFeatures;
+
+const featureFields: {
+  key: FeatureKey;
+  label: string;
+  min: number;
+  integer?: boolean;
+  positive?: boolean;
+}[] = [
+  { key: "prior_mean", label: "Өмнөх давтан авалтын дундаж (хоног)", min: 0 },
+  { key: "prior_last", label: "Сүүлийн давтан авалтын зай (хоног)", min: 0 },
+  { key: "prior_std", label: "Хугацааны стандарт хазайлт (хоног)", min: 0 },
+  { key: "prior_gap_count", label: "Өмнөх хугацааны бүртгэлийн тоо", min: 1, integer: true },
+  { key: "shopping_mean", label: "Дэлгүүр орох дундаж зай (хоног)", min: 0 },
+  { key: "basket_mean", label: "Нэг захиалгын дундаж бүтээгдэхүүний тоо", min: 0, positive: true },
+  { key: "order_number", label: "Захиалгын дараалал", min: 2, integer: true },
+  { key: "aisle_id", label: "Instacart aisle ID", min: 1, integer: true },
+  { key: "department_id", label: "Instacart department ID", min: 1, integer: true },
+];
+
 export default function AnalyticsPage() {
   const router = useRouter();
+  const [cp2Metrics, setCp2Metrics] = useState<RepurchaseMetrics | null>(null);
+  const [metricsLoading, setMetricsLoading] = useState(true);
+  const [metricsError, setMetricsError] = useState(false);
+  const [features, setFeatures] = useState(exampleFeatures);
+  const [repurchase, setRepurchase] = useState<RepurchaseResult | null>(null);
+  const [predicting, setPredicting] = useState(false);
+  const [predictionError, setPredictionError] = useState(false);
+
+  const loadRepurchaseMetrics = useCallback(async () => {
+    setMetricsLoading(true);
+    setMetricsError(false);
+    try {
+      const response = await api.get("/ml/repurchase/metrics");
+      setCp2Metrics(response.data);
+    } catch {
+      setMetricsError(true);
+    } finally {
+      setMetricsLoading(false);
+    }
+  }, []);
+
+  async function runRepurchase(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (predicting) return;
+    const values = Object.fromEntries(
+      featureFields.map(({ key }) => [key, Number(features[key])])
+    ) as Record<FeatureKey, number>;
+
+    if (featureFields.some(({ key, min, integer, positive }) =>
+      !features[key].trim() || !Number.isFinite(values[key]) ||
+      values[key] < min || (integer && !Number.isInteger(values[key])) ||
+      (positive && values[key] <= 0)
+    )) {
+      toast.error("Бүх талбарын утгыг шалгана уу");
+      return;
+    }
+
+    setPredicting(true);
+    setRepurchase(null);
+    setPredictionError(false);
+    try {
+      const response = await api.post("/ml/repurchase", values);
+      setRepurchase(response.data);
+      toast.success("Шинэ ML таамаглал бэлэн боллоо");
+    } catch {
+      setPredictionError(true);
+      toast.error("Таамаглал авахад алдаа гарлаа");
+    } finally {
+      setPredicting(false);
+    }
+  }
+
+  const comparison = [...(cp2Metrics?.metrics ?? [])].sort(
+    (a, b) => a.MAE_days - b.MAE_days
+  );
+  const rf = comparison.find((item) => item.model === "Random Forest");
+  const baseline = comparison.find((item) => item.model === "Historical Mean");
+  const improvement = rf && baseline && baseline.MAE_days > 0
+    ? (1 - rf.MAE_days / baseline.MAE_days) * 100
+    : null;
+  const maximumMae = Math.max(1, ...comparison.map((item) => item.MAE_days));
 
   const [query, setQuery] = useState("");
   const [products, setProducts] =
@@ -81,6 +200,8 @@ export default function AnalyticsPage() {
       return;
     }
 
+    void loadRepurchaseMetrics();
+
     api.get("/ml/metrics")
       .then((response) => {
         setMetrics(response.data);
@@ -98,7 +219,7 @@ export default function AnalyticsPage() {
       .catch(() => {
         toast.error("Dataset татаж чадсангүй");
       });
-  }, [router]);
+  }, [router, loadRepurchaseMetrics]);
 
   async function searchProducts() {
     setSearching(true);
@@ -183,11 +304,157 @@ export default function AnalyticsPage() {
         </h1>
 
         <p className="text-sm text-gray-500 mt-2">
-          Өөрсдийн сургасан ML загварын туршилт
+          Давтан худалдан авалтын хугацааны ML туршилт
         </p>
 
       </header>
 
+      <section className="bg-[#293d34] text-white rounded-3xl p-6 mb-6">
+        <Brain size={35} />
+        <p className="text-xs font-bold tracking-widest text-[#c9d4c6] mt-4">CP2 · REGRESSION</p>
+        <h2 className="text-2xl font-bold mt-2">Random Forest</h2>
+        <p className="text-sm text-[#c9d4c6] mt-2">
+          Instacart өгөгдөл дээр давтан худалдан авалтын хоорондох хугацааг таамаглана.
+        </p>
+        {cp2Metrics && (
+          <div className="grid grid-cols-2 gap-4 mt-6">
+            {[
+              ["Хэрэглэгч", cp2Metrics.users],
+              ["Захиалга", cp2Metrics.orders],
+              ["Сургалтын мөр", cp2Metrics.train_rows],
+              ["Тестийн мөр", cp2Metrics.test_rows],
+            ].map(([label, value]) => (
+              <div key={String(label)} className="bg-white/10 rounded-xl p-3">
+                <p className="text-xl font-bold">{Number(value).toLocaleString()}</p>
+                <p className="text-xs text-[#c9d4c6] mt-1">{label}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="bg-white rounded-3xl p-5 mb-6">
+        <h2 className="font-bold flex items-center gap-2"><BarChart3 size={20} /> Загварын үнэлгээ</h2>
+        <p className="text-xs text-gray-500 mt-2">Сүүлийн ажиглагдсан захиалгыг тусгаарласан тест. MAE бага байх тусам сайн.</p>
+        {metricsLoading ? (
+          <p className="text-sm flex gap-2 items-center mt-4"><Loader2 size={18} className="animate-spin" /> Ачаалж байна...</p>
+        ) : metricsError ? (
+          <div className="mt-4">
+            <p className="text-sm text-red-600">Шинэ ML үнэлгээний мэдээлэл татаж чадсангүй.</p>
+            <button className="secondary-button mt-3" onClick={loadRepurchaseMetrics}>Дахин оролдох</button>
+          </div>
+        ) : cp2Metrics && (
+          <>
+            {rf && (
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4">
+                {[
+                  ["MAE", rf.MAE_days.toFixed(2) + " хоног"],
+                  ["RMSE", rf.RMSE_days.toFixed(2) + " хоног"],
+                  ["R²", rf.R2.toFixed(3)],
+                ].map(([label, value]) => (
+                  <div key={label} className="bg-[#f8f5ee] rounded-xl p-3">
+                    <p className="text-xs text-gray-500">{label}</p>
+                    <p className="font-bold text-lg mt-1">{value}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+            <div className="space-y-4 mt-5">
+              {comparison.map((item) => (
+                <div key={item.model}>
+                  <div className="flex justify-between items-center gap-2 text-sm mb-2">
+                    <span className="font-medium">{item.model}</span>
+                    <span className="font-bold">{item.MAE_days.toFixed(2)} хоног</span>
+                  </div>
+                  <div className="bg-gray-100 h-3 overflow-hidden rounded-full">
+                    <div className={item.model === cp2Metrics.best_by_test_MAE ? "bg-[#293d34] h-full rounded-full" : "bg-[#a8b5a2] h-full rounded-full"}
+                      style={{ width: (item.MAE_days / maximumMae * 100) + "%" }} />
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">RMSE: {item.RMSE_days.toFixed(2)} · R²: {item.R2.toFixed(3)}</p>
+                </div>
+              ))}
+            </div>
+            {improvement !== null && (
+              <p className="text-sm font-medium bg-[#e8ece3] rounded-xl p-3 mt-5">
+                Random Forest-ийн MAE нь Historical Mean-ээс {improvement.toFixed(2)}% бага.
+              </p>
+            )}
+            <p className="text-xs text-gray-500 mt-4 leading-relaxed">
+              MAE нь дундаж абсолют алдааг хоногоор илэрхийлнэ. Алдаа өндөр, R² бага тул бодит дуусах хугацаа эсвэл автомат сануулгаар шууд ашиглахгүй.
+              Энэ тест дээрх харьцуулалт нь загвар сонголтын бие даасан баталгаажуулалт биш.
+            </p>
+          </>
+        )}
+      </section>
+
+      <section className="bg-[#e8ece3] rounded-3xl p-5 mb-6">
+        <h2 className="font-bold flex items-center gap-2"><Package size={20} /> Танай өрхийн бодит таамаглал</h2>
+        <p className="text-sm mt-2 leading-relaxed">
+          Бүтээгдэхүүний үлдэгдлээ тогтмол шинэчлэхэд AHUI тухайн өрхийн хэрэглээний түүхээр дуусах хугацааг тооцно.
+          Instacart-ийн худалдан авалтын таамаглалаас тусдаа.
+        </p>
+        <button onClick={() => router.push("/inventory")} className="primary-button mt-4">
+          Миний нөөц ба дуусах хугацаа
+        </button>
+      </section>
+
+      <section className="bg-white rounded-3xl p-5 mb-6">
+        <p className="text-xs font-bold text-[#b28a4d]">ТУРШИЛТЫН ӨГӨГДӨЛ</p>
+        <h2 className="font-bold mt-2">Random Forest загварыг турших</h2>
+        <p className="text-sm text-gray-500 mt-2 mb-4">
+          Анхны утгууд нь зохиомол API туршилтын жишээ. Эдгээр нь танай өрхийн бодит худалдан авалт, бүтээгдэхүүний дуусах хугацаа биш.
+        </p>
+        <form onSubmit={runRepurchase}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {featureFields.map(({ key, label, min, integer }) => (
+              <label className="block text-sm" key={key}>
+                {label}
+                <input
+                  className="auth-input mt-2"
+                  type="number"
+                  required
+                  min={min}
+                  step={integer ? 1 : "any"}
+                  disabled={predicting}
+                  value={features[key]}
+                  onChange={(e) => {
+                    setFeatures((old) => ({ ...old, [key]: e.target.value }));
+                    setRepurchase(null);
+                    setPredictionError(false);
+                  }}
+                />
+              </label>
+            ))}
+          </div>
+          <div className="flex gap-2 mt-5">
+            <button type="submit" disabled={predicting} className="primary-button flex items-center justify-center gap-2 disabled:opacity-50">
+              {predicting ? <Loader2 size={20} className="animate-spin" /> : <Brain size={20} />}
+              {predicting ? "Тооцоолж байна..." : "Таамаглах"}
+            </button>
+            <button type="button" disabled={predicting} className="secondary-button" onClick={() => {
+              setFeatures({ ...exampleFeatures });
+              setRepurchase(null);
+              setPredictionError(false);
+            }}>Жишээ</button>
+          </div>
+        </form>
+        <div aria-live="polite">
+          {predictionError && <p className="text-sm text-red-600 mt-4">Таамаглал авах боломжгүй байна. Backend холболтоо шалгаарай.</p>}
+          {repurchase && (
+            <div className="bg-[#e8ece3] rounded-2xl p-5 mt-5 text-center">
+              <p className="text-xs font-bold text-[#293d34]">ДАВТАН ХУДАЛДАН АВАЛТЫН ХУГАЦАА</p>
+              <p className="text-4xl font-bold mt-3 text-[#293d34]">{repurchase.predicted_days.toFixed(1)} хоног</p>
+              <p className="text-xs text-gray-600 mt-3">{repurchase.model} · {repurchase.dataset}</p>
+              <p className="text-xs text-gray-600 mt-2">Демо таамаглал. Бүтээгдэхүүн дуусах хугацаа биш.</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <details className="mb-6">
+        <summary className="bg-white rounded-2xl p-4 cursor-pointer font-medium mb-4">
+          CP1: Хуучин Logistic Regression ангиллын туршилт
+        </summary>
       {/* Model information */}
 
       <section className="bg-[#293d34] text-white rounded-3xl p-6 mb-6">
@@ -555,6 +822,8 @@ export default function AnalyticsPage() {
         </div>
 
       </section>
+
+      </details>
 
       <BottomNav />
 

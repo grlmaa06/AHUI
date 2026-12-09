@@ -28,6 +28,9 @@ interface ShoppingItem {
   package_count: number;
   unit: string;
   estimated_price: number;
+  price_known?: boolean;
+  estimated_current_quantity?: number | null;
+  quantity_basis?: "recorded" | "forecast";
   priority: string;
   status: string;
   message: string;
@@ -40,6 +43,8 @@ interface ShoppingData {
   estimated_total: number;
   remaining_budget: number;
   within_budget: boolean;
+  budget_estimate_complete?: boolean;
+  unknown_price_items?: number;
 }
 
 const units: Record<string, string> = {
@@ -189,8 +194,8 @@ export default function ShoppingPage() {
         </h1>
 
         <p className="text-sm text-gray-500 mt-1">
-          Нөөц болон хэрэглээнд тулгуурласан
-          ухаалаг жагсаалт
+          Өрхийн бодит нөөц болон хэрэглээний таамаглалд
+          тулгуурласан ухаалаг жагсаалт
         </p>
       </header>
 
@@ -200,7 +205,9 @@ export default function ShoppingPage() {
 
         <div className="flex justify-between items-center">
           <p className="text-sm text-[#c9d4c6]">
-            Тооцоолсон нийт үнэ
+            {data.budget_estimate_complete === false
+              ? "Мэдэгдэж буй үнийн нийлбэр"
+              : "Тооцоолсон нийт үнэ"}
           </p>
 
           <ShoppingCart size={24} />
@@ -220,6 +227,12 @@ export default function ShoppingPage() {
           </span>
         </div>
 
+        {data.budget_estimate_complete === false && (
+          <p className="text-amber-200 text-xs mt-3">
+            {data.unknown_price_items ?? "Зарим"} бүтээгдэхүүний үнэ тодорхойгүй. Нийт зардал, төсөвт багтах эсэх бүрэн тооцогдоогүй.
+          </p>
+        )}
+
         {!data.within_budget && (
           <div className="flex gap-2 mt-4 text-amber-300 text-sm">
             <AlertTriangle size={20} />
@@ -238,6 +251,17 @@ export default function ShoppingPage() {
         <ScanLine size={20} />
         Баримт уншуулах
       </button>
+
+      <div className="bg-[#e8ece3] rounded-2xl p-4 mb-5 flex gap-3 items-start">
+        <Clock size={20} className="shrink-0" />
+        <div>
+          <p className="font-bold text-sm">Хувьчилсан худалдан авалтын сануулга</p>
+          <p className="text-xs text-gray-600 mt-2 leading-relaxed">
+            Бүтээгдэхүүний нөөц болон өрхийн хэрэглээний таамаглалаар жагсаалт үүснэ.
+            Таамагласан хугацаа нь бодит үлдэгдэл биш. Худалдан авалтыг та өөрөө баталгаажуулна.
+          </p>
+        </div>
+      </div>
 
       <h2 className="font-bold mb-4">
         Авах бүтээгдэхүүн ({data.total_items})
@@ -296,7 +320,9 @@ export default function ShoppingPage() {
               </div>
 
               <p className="font-bold">
-                {item.estimated_price.toLocaleString()} ₮
+                {item.price_known === false
+                  ? "Үнэ тодорхойгүй"
+                  : item.estimated_price.toLocaleString() + " ₮"}
               </p>
 
             </div>
@@ -305,22 +331,49 @@ export default function ShoppingPage() {
 
               <Clock size={18} className="shrink-0" />
 
-              <p className="text-sm">
-                {item.message}
-              </p>
+              <div>
+                {item.current_quantity <= 0 ? (
+                  <p className="text-sm font-medium text-red-700">Бүртгэгдсэн нөөц дууссан.</p>
+                ) : item.estimated_days_remaining != null && Number.isFinite(item.estimated_days_remaining) ? (
+                  <>
+                    <p className="text-sm font-medium text-[#293d34]">
+                      {item.estimated_days_remaining <= 0
+                        ? "Дууссан байж болзошгүй. Үлдэгдлээ шалгана уу."
+                        : "Ойролцоогоор " + item.estimated_days_remaining + " хоногийн нөөцтэй"}
+                    </p>
+                    <p className="text-xs text-gray-600 mt-1">Өрхийн хэрэглээний таамаглал</p>
+                    {item.estimated_days_remaining > 3 && (
+                      <p className="text-xs text-gray-600 mt-1">{item.message}</p>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <p className="text-sm">{item.message}</p>
+                    <p className="text-xs text-gray-600 mt-1">Дуусах хугацааны тооцоо одоогоор байхгүй.</p>
+                  </>
+                )}
+              </div>
 
             </div>
 
             <div className="bg-[#f8f5ee] rounded-xl p-4 mt-3 text-sm space-y-2">
 
               <p>
-                Одоогийн үлдэгдэл:{" "}
+                Бүртгэгдсэн үлдэгдэл:{" "}
                 {item.current_quantity}{" "}
                 {units[item.unit] || item.unit}
               </p>
 
+              {item.quantity_basis === "forecast" && item.estimated_current_quantity != null && (
+                <div className="bg-white rounded-lg p-3">
+                  <p className="font-medium">Таамагласан одоогийн нөөц: {item.estimated_current_quantity} {units[item.unit] || item.unit}</p>
+                  <p className="text-xs text-gray-600 mt-1">Энэ нь бодит үлдэгдэл биш. Худалдан авахаасаа өмнө нөөцөө шалгаж шинэчилнэ үү.</p>
+                  <button className="text-xs font-bold underline mt-2" onClick={() => router.push("/inventory")}>Үлдэгдэл шинэчлэх</button>
+                </div>
+              )}
+
               <p>
-                Нөхөх хэмжээ:{" "}
+                {item.quantity_basis === "forecast" ? "Таамгаар нөхөх хэмжээ:" : "Нөхөх хэмжээ:"}{" "}
                 {item.needed_quantity}{" "}
                 {units[item.unit] || item.unit}
               </p>
@@ -396,6 +449,9 @@ export default function ShoppingPage() {
 
             <label className="block text-sm mb-4">
               Бодитоор төлсөн үнэ (₮)
+              {selected.price_known === false && (
+                <span className="block text-xs text-amber-700 mt-1">Бүтээгдэхүүний үнэ урьдчилан тодорхойгүй. Төлсөн дүнгээ оруулна уу.</span>
+              )}
 
               <input
                 type="number"
@@ -409,10 +465,16 @@ export default function ShoppingPage() {
               />
             </label>
 
+            {selected.quantity_basis === "forecast" && (
+              <p className="text-xs text-amber-700 mb-3">
+                Бүртгэлийн үлдэгдэл бодит нөөцөөс зөрж байж болно. Худалдаж авсан хэмжээг баталгаажуулахын өмнө үлдэгдлээ шалгана уу.
+              </p>
+            )}
+
             <div className="bg-[#f8f5ee] rounded-xl p-4 mb-5 text-sm">
 
               <p>
-                Шинэ үлдэгдэл:{" "}
+                Бүртгэлийн шинэ үлдэгдэл:{" "}
                 {Number(
                   (selected.current_quantity + quantity)
                     .toFixed(2)

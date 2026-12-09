@@ -10,9 +10,31 @@ from database import (
     notification_logs_collection,
 )
 
-from routers.reminders import get_product_reminder
+from routers.reminders import build_reminders
 
 from services.notification_service import notify_user
+
+
+def build_notification_message(household_name, reminders):
+    """Compose a small, factual message from already ranked reminders."""
+    labels = []
+    for item in reminders[:3]:
+        name = item["product_name"]
+        days = item.get("estimated_days_remaining")
+        if item["status"] == "empty":
+            label = "дууссан"
+        elif days is not None and days <= 0:
+            label = "дууссан байж болзошгүй"
+        elif item["status"] in {"urgent", "predicted_low"} and days is not None:
+            label = f"~{days:g} хоног"
+        else:
+            label = "нөөц багассан"
+        labels.append(f"{name} ({label})")
+    other = len(reminders) - len(labels)
+    body = f"{household_name}: " + ", ".join(labels)
+    if other > 0:
+        body += f" болон {other} бусад"
+    return "AHUI — Нөөцийн сануулга", body + ". Үлдэгдлээ шалгаарай."
 
 
 def check_and_send_reminders():
@@ -33,30 +55,15 @@ def check_and_send_reminders():
 
         members = household.get("members", [])
 
-        reminders = []
-
         products = products_collection.find({
             "household_id": household_id
         })
-
-        for product in products:
-
-            reminder = get_product_reminder(product)
-
-            if reminder:
-                reminders.append(reminder)
+        reminders = build_reminders(products)["reminders"]
 
         if not reminders:
             continue
 
-        reminders.sort(
-            key=lambda item: (
-                0 if item["priority"] == "high" else 1,
-                item["estimated_days_remaining"]
-                if item["estimated_days_remaining"] is not None
-                else float("inf")
-            )
-        )
+        title, body = build_notification_message(household["name"], reminders)
 
         for member_id in members:
 
@@ -85,26 +92,6 @@ def check_and_send_reminders():
 
             except DuplicateKeyError:
                 continue
-
-            names = [
-                item["product_name"]
-                for item in reminders[:3]
-            ]
-
-            product_names = ", ".join(names)
-
-            remaining = len(reminders) - len(names)
-
-            if remaining > 0:
-                product_names += f" болон {remaining} бусад"
-
-            title = "AHUI — Нөөцийн сануулга"
-
-            body = (
-                f"{household['name']}: "
-                f"{product_names} бүтээгдэхүүний "
-                "нөөцөө шалгаарай."
-            )
 
             try:
 
