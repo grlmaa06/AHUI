@@ -3,9 +3,9 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Logo from "@/components/Logo";
 import api from "@/lib/api";
 import { toast } from "sonner";
+import AuthShell from "@/components/AuthShell";
 
 export default function Register() {
   const router = useRouter();
@@ -54,11 +54,7 @@ export default function Register() {
   }
 
   return (
-    <main className="auth-page">
-      <div className="auth-card">
-        <div className="flex justify-center mb-6">
-          <Logo />
-        </div>
+    <AuthShell>
 
         <h1 className="text-2xl font-bold">
           Тавтай морил
@@ -119,7 +115,6 @@ export default function Register() {
             Нэвтрэх
           </Link>
         </p>
-      </div>
-    </main>
+    </AuthShell>
   );
 }

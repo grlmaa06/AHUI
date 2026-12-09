@@ -366,13 +366,13 @@ export default function InventoryPage() {
       return "bg-amber-50 text-amber-700";
     }
 
-    return "bg-[#e8ece3] text-[#293d34]";
+    return "bg-[#eee9ff] text-[#292542]";
   }
 
   function getProgressColor(status: string) {
     if (status === "empty") return "bg-red-400";
     if (status === "low") return "bg-amber-400";
-    return "bg-[#a8b5a2]";
+    return "bg-[#9382ef]";
   }
 
   function formatQuantity(quantity: number) {
@@ -420,18 +420,18 @@ export default function InventoryPage() {
   }
 
   return (
-    <main className="max-w-5xl mx-auto px-5 py-8 pb-28">
+    <main className="max-w-5xl mx-auto px-5 py-8 pb-36">
 
       {/* Header */}
 
       <header className="flex justify-between items-center gap-3 mb-6">
 
         <div>
-          <p className="text-xs font-bold tracking-widest text-[#b28a4d]">
+          <p className="text-xs font-bold tracking-widest text-[#7967ed]">
             AHUI
           </p>
 
-          <h1 className="text-2xl font-bold mt-2">
+          <h1 className="text-3xl font-extrabold tracking-tight mt-2">
             Миний нөөц
           </h1>
 
@@ -445,7 +445,7 @@ export default function InventoryPage() {
             setForm(initialForm);
             setShowModal(true);
           }}
-          className="bg-[#293d34] text-white rounded-2xl px-4 py-3 flex items-center gap-2 text-sm"
+          className="bg-[#292542] text-white rounded-2xl px-4 py-3 flex items-center gap-2 text-sm"
         >
           <Plus size={20} />
           Нэмэх
@@ -457,7 +457,7 @@ export default function InventoryPage() {
 
       <section className="grid grid-cols-3 gap-3 mb-6">
 
-        <div className="bg-white rounded-2xl p-4">
+        <div className="bg-white rounded-2xl p-4 border border-[#eeeaf5] shadow-sm">
           <Package size={23} />
 
           <p className="text-2xl font-bold mt-3">
@@ -469,7 +469,7 @@ export default function InventoryPage() {
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl p-4">
+        <div className="bg-white rounded-2xl p-4 border border-[#eeeaf5] shadow-sm">
           <AlertTriangle
             size={23}
             className="text-amber-500"
@@ -484,7 +484,7 @@ export default function InventoryPage() {
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl p-4">
+        <div className="bg-white rounded-2xl p-4 border border-[#eeeaf5] shadow-sm">
           <TrendingDown
             size={23}
             className="text-red-500"
@@ -502,8 +502,8 @@ export default function InventoryPage() {
       </section>
 
       {upcomingProducts > 0 && (
-        <section className="bg-[#e8ece3] rounded-2xl p-4 mb-4 flex items-center gap-3">
-          <Clock size={24} className="shrink-0 text-[#293d34]" />
+        <section className="bg-[#eee9ff] rounded-2xl p-4 mb-4 flex items-center gap-3">
+          <Clock size={24} className="shrink-0 text-[#292542]" />
           <div className="flex-1 min-w-0">
             <p className="font-bold text-sm">{upcomingProducts} бүтээгдэхүүн 3 хоногт дуусах төлөвтэй</p>
             <p className="text-xs text-gray-600 mt-1">Танай өрхийн бүртгэсэн хэрэглээнд тулгуурласан тооцоо. Үлдэгдлээ шалгаарай.</p>
@@ -553,7 +553,7 @@ export default function InventoryPage() {
             onClick={() => setFilter(item.value)}
             className={`px-4 py-2 rounded-full text-sm whitespace-nowrap ${
               filter === item.value
-                ? "bg-[#293d34] text-white"
+                ? "bg-[#292542] text-white"
                 : "bg-white text-gray-500"
             }`}
           >
@@ -570,7 +570,7 @@ export default function InventoryPage() {
 
           <Package
             size={45}
-            className="mx-auto text-[#a8b5a2] mb-4"
+            className="mx-auto text-[#9382ef] mb-4"
           />
 
           <h2 className="font-bold">
@@ -602,14 +602,14 @@ export default function InventoryPage() {
         {filteredProducts.map((product) => (
           <article
             key={product._id}
-            className="bg-white rounded-3xl p-5"
+            className="bg-white rounded-3xl p-5 border border-[#eeeaf5] shadow-sm"
           >
 
             {/* Product Header */}
 
             <div className="flex items-start gap-3">
 
-              <div className="bg-[#f8f5ee] rounded-2xl p-3">
+              <div className="bg-[#f5f2fc] rounded-2xl p-3">
                 <Package size={25} />
               </div>
 
@@ -697,10 +697,10 @@ export default function InventoryPage() {
 
             {/* Personalized consumption prediction */}
             {product.consumption_prediction ? (
-              <div className="bg-[#e8ece3] rounded-xl p-4 mt-4">
+              <div className="bg-[#eee9ff] rounded-xl p-4 mt-4">
                 <div className="flex items-center gap-2">
                   <Clock size={17} className="shrink-0" />
-                  <p className="text-xs font-bold text-[#293d34]">ӨРХИЙН ХУВЬЧИЛСАН ТААМАГЛАЛ</p>
+                  <p className="text-xs font-bold text-[#292542]">ӨРХИЙН ХУВЬЧИЛСАН ТААМАГЛАЛ</p>
                 </div>
 
                 {product.consumption_prediction.prediction_status === "empty" ? (
@@ -712,7 +712,7 @@ export default function InventoryPage() {
                       {product.consumption_prediction.estimated_days_remaining <= 0 ? (
                         <p className="text-lg font-bold text-amber-800">Дууссан байж болзошгүй</p>
                       ) : (
-                        <p className="text-2xl font-bold text-[#293d34]">
+                        <p className="text-2xl font-bold text-[#292542]">
                           {product.consumption_prediction.estimated_days_remaining} хоног
                         </p>
                       )}
@@ -778,8 +778,8 @@ export default function InventoryPage() {
                           percentage) /
                           100
                     ) < 0.01
-                      ? "bg-[#293d34] text-white"
-                      : "bg-[#f8f5ee] hover:bg-[#e8ece3]"
+                      ? "bg-[#292542] text-white"
+                      : "bg-[#f5f2fc] hover:bg-[#eee9ff]"
                   }`}
                 >
                   {percentage}%
@@ -793,7 +793,7 @@ export default function InventoryPage() {
             <button
               disabled={updatingId !== null}
               onClick={() => updateExactQuantity(product)}
-              className="w-full flex items-center justify-center gap-2 border border-[#dce2d8] rounded-xl py-3 mt-3 text-sm disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2 border border-[#e4dff2] rounded-xl py-3 mt-3 text-sm disabled:opacity-50"
             >
               {updatingId === product._id ? (
                 <Loader2
@@ -982,7 +982,7 @@ export default function InventoryPage() {
                 />
               </label>
 
-              <div className="bg-[#f8f5ee] rounded-xl p-3 text-xs text-gray-500">
+              <div className="bg-[#f5f2fc] rounded-xl p-3 text-xs text-gray-500">
                 Нөөцөд гараар бүтээгдэхүүн нэмэх нь
                 худалдан авалтын зарлага бүртгэхгүй.
               </div>

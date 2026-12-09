@@ -1,0 +1,13 @@
+.dock{position:fixed;z-index:40;left:0;right:0;bottom:0;padding:0 12px max(10px,env(safe-area-inset-bottom));pointer-events:none}
+.dockInner{max-width:615px;margin:auto;background:#fff;border:1px solid #eae7f0;border-radius:24px;box-shadow:0 12px 42px #29254220;display:flex;align-items:center;justify-content:space-around;gap:3px;padding:8px 6px;pointer-events:auto}
+.tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#77788e;text-decoration:none;padding:4px 0;cursor:pointer;border-radius:15px}
+.tab:hover{color:#5d47cb}.tab:focus-visible{outline:2px solid #7967ed;outline-offset:1px}
+.tabIcon{width:39px;height:32px;display:grid;place-items:center;border-radius:13px;position:relative}
+.tabLabel{font-size:10px;font-weight:550;white-space:nowrap;line-height:1.4}
+.active{color:#5744bf}.active .tabIcon{background:#eee9ff}.active .tabLabel{font-weight:800}
+.scanTab .tabIcon{background:#292542;color:#fff}.scanTab.active .tabIcon{background:#7967ed;color:white}
+:global(body):has(.dock){background:#f7f6fb;color:#202238}
+:global(body):has(.dock) :global(.primary-button){background:#292542;color:white;border-radius:15px}
+:global(body):has(.dock) :global(.secondary-button){border-color:#ddd6ee;color:#5543b5}
+@media(max-width:420px){.dock{padding-left:5px;padding-right:5px}.dockInner{gap:0;padding:6px 2px;border-radius:19px}.tabIcon{width:34px;height:31px}.tabLabel{font-size:9px}.tabIcon svg{width:20px}}
+@media(max-width:350px){.tabLabel{font-size:8px}.tabIcon{width:31px}}

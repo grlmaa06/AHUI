@@ -182,14 +182,14 @@ export default function ShoppingPage() {
   }
 
   return (
-    <main className="max-w-4xl mx-auto px-5 py-8 pb-28">
+    <main className="max-w-4xl mx-auto px-5 py-8 pb-36">
 
       <header className="mb-6">
-        <p className="text-xs font-bold tracking-widest text-[#b28a4d]">
+        <p className="text-xs font-bold tracking-widest text-[#7967ed]">
           AHUI
         </p>
 
-        <h1 className="text-2xl font-bold mt-2">
+        <h1 className="text-3xl font-extrabold tracking-tight mt-2">
           Худалдан авах жагсаалт
         </h1>
 
@@ -201,10 +201,10 @@ export default function ShoppingPage() {
 
       {/* Budget Summary */}
 
-      <section className="bg-[#293d34] text-white rounded-3xl p-6 mb-6">
+      <section className="bg-[#292542] text-white rounded-3xl p-6 mb-6">
 
         <div className="flex justify-between items-center">
-          <p className="text-sm text-[#c9d4c6]">
+          <p className="text-sm text-[#d9d3ea]">
             {data.budget_estimate_complete === false
               ? "Мэдэгдэж буй үнийн нийлбэр"
               : "Тооцоолсон нийт үнэ"}
@@ -252,7 +252,7 @@ export default function ShoppingPage() {
         Баримт уншуулах
       </button>
 
-      <div className="bg-[#e8ece3] rounded-2xl p-4 mb-5 flex gap-3 items-start">
+      <div className="bg-[#eee9ff] rounded-2xl p-4 mb-5 flex gap-3 items-start">
         <Clock size={20} className="shrink-0" />
         <div>
           <p className="font-bold text-sm">Хувьчилсан худалдан авалтын сануулга</p>
@@ -272,7 +272,7 @@ export default function ShoppingPage() {
 
           <CheckCircle
             size={45}
-            className="mx-auto text-[#a8b5a2] mb-4"
+            className="mx-auto text-[#9382ef] mb-4"
           />
 
           <h3 className="font-bold">
@@ -292,12 +292,12 @@ export default function ShoppingPage() {
         {data.items.map((item) => (
           <article
             key={item.product_id}
-            className="bg-white rounded-3xl p-5"
+            className="bg-white rounded-3xl p-5 border border-[#eeeaf5] shadow-sm"
           >
 
             <div className="flex items-start gap-3">
 
-              <div className="bg-[#f8f5ee] rounded-xl p-3">
+              <div className="bg-[#f5f2fc] rounded-xl p-3">
                 <Package size={25} />
               </div>
 
@@ -327,7 +327,7 @@ export default function ShoppingPage() {
 
             </div>
 
-            <div className="bg-[#e8ece3] rounded-xl p-3 mt-4 flex gap-2">
+            <div className="bg-[#eee9ff] rounded-xl p-3 mt-4 flex gap-2">
 
               <Clock size={18} className="shrink-0" />
 
@@ -336,7 +336,7 @@ export default function ShoppingPage() {
                   <p className="text-sm font-medium text-red-700">Бүртгэгдсэн нөөц дууссан.</p>
                 ) : item.estimated_days_remaining != null && Number.isFinite(item.estimated_days_remaining) ? (
                   <>
-                    <p className="text-sm font-medium text-[#293d34]">
+                    <p className="text-sm font-medium text-[#292542]">
                       {item.estimated_days_remaining <= 0
                         ? "Дууссан байж болзошгүй. Үлдэгдлээ шалгана уу."
                         : "Ойролцоогоор " + item.estimated_days_remaining + " хоногийн нөөцтэй"}
@@ -356,7 +356,7 @@ export default function ShoppingPage() {
 
             </div>
 
-            <div className="bg-[#f8f5ee] rounded-xl p-4 mt-3 text-sm space-y-2">
+            <div className="bg-[#f5f2fc] rounded-xl p-4 mt-3 text-sm space-y-2">
 
               <p>
                 Бүртгэгдсэн үлдэгдэл:{" "}
@@ -471,7 +471,7 @@ export default function ShoppingPage() {
               </p>
             )}
 
-            <div className="bg-[#f8f5ee] rounded-xl p-4 mb-5 text-sm">
+            <div className="bg-[#f5f2fc] rounded-xl p-4 mb-5 text-sm">
 
               <p>
                 Бүртгэлийн шинэ үлдэгдэл:{" "}

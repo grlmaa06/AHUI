@@ -283,7 +283,7 @@ export default function AnalyticsPage() {
   }
 
   return (
-    <main className="max-w-4xl mx-auto px-5 py-8 pb-28">
+    <main className="max-w-4xl mx-auto px-5 py-8 pb-36">
 
       <button
         onClick={() => router.push("/assistant")}
@@ -295,11 +295,11 @@ export default function AnalyticsPage() {
 
       <header className="mb-6">
 
-        <p className="text-xs font-bold tracking-widest text-[#b28a4d]">
+        <p className="text-xs font-bold tracking-widest text-[#7967ed]">
           AHUI MACHINE LEARNING
         </p>
 
-        <h1 className="text-2xl font-bold mt-2">
+        <h1 className="text-3xl font-extrabold tracking-tight mt-2">
           Худалдан авалтын шинжилгээ
         </h1>
 
@@ -309,11 +309,11 @@ export default function AnalyticsPage() {
 
       </header>
 
-      <section className="bg-[#293d34] text-white rounded-3xl p-6 mb-6">
+      <section className="bg-[#292542] text-white rounded-3xl p-6 mb-6">
         <Brain size={35} />
-        <p className="text-xs font-bold tracking-widest text-[#c9d4c6] mt-4">CP2 · REGRESSION</p>
-        <h2 className="text-2xl font-bold mt-2">Random Forest</h2>
-        <p className="text-sm text-[#c9d4c6] mt-2">
+        <p className="text-xs font-bold tracking-widest text-[#d9d3ea] mt-4">CP2 · REGRESSION</p>
+        <h2 className="text-3xl font-extrabold tracking-tight mt-2">Random Forest</h2>
+        <p className="text-sm text-[#d9d3ea] mt-2">
           Instacart өгөгдөл дээр давтан худалдан авалтын хоорондох хугацааг таамаглана.
         </p>
         {cp2Metrics && (
@@ -326,14 +326,14 @@ export default function AnalyticsPage() {
             ].map(([label, value]) => (
               <div key={String(label)} className="bg-white/10 rounded-xl p-3">
                 <p className="text-xl font-bold">{Number(value).toLocaleString()}</p>
-                <p className="text-xs text-[#c9d4c6] mt-1">{label}</p>
+                <p className="text-xs text-[#d9d3ea] mt-1">{label}</p>
               </div>
             ))}
           </div>
         )}
       </section>
 
-      <section className="bg-white rounded-3xl p-5 mb-6">
+      <section className="bg-white rounded-3xl p-5 border border-[#eeeaf5] shadow-sm mb-6">
         <h2 className="font-bold flex items-center gap-2"><BarChart3 size={20} /> Загварын үнэлгээ</h2>
         <p className="text-xs text-gray-500 mt-2">Сүүлийн ажиглагдсан захиалгыг тусгаарласан тест. MAE бага байх тусам сайн.</p>
         {metricsLoading ? (
@@ -352,7 +352,7 @@ export default function AnalyticsPage() {
                   ["RMSE", rf.RMSE_days.toFixed(2) + " хоног"],
                   ["R²", rf.R2.toFixed(3)],
                 ].map(([label, value]) => (
-                  <div key={label} className="bg-[#f8f5ee] rounded-xl p-3">
+                  <div key={label} className="bg-[#f5f2fc] rounded-xl p-3">
                     <p className="text-xs text-gray-500">{label}</p>
                     <p className="font-bold text-lg mt-1">{value}</p>
                   </div>
@@ -367,7 +367,7 @@ export default function AnalyticsPage() {
                     <span className="font-bold">{item.MAE_days.toFixed(2)} хоног</span>
                   </div>
                   <div className="bg-gray-100 h-3 overflow-hidden rounded-full">
-                    <div className={item.model === cp2Metrics.best_by_test_MAE ? "bg-[#293d34] h-full rounded-full" : "bg-[#a8b5a2] h-full rounded-full"}
+                    <div className={item.model === cp2Metrics.best_by_test_MAE ? "bg-[#292542] h-full rounded-full" : "bg-[#9382ef] h-full rounded-full"}
                       style={{ width: (item.MAE_days / maximumMae * 100) + "%" }} />
                   </div>
                   <p className="text-xs text-gray-500 mt-1">RMSE: {item.RMSE_days.toFixed(2)} · R²: {item.R2.toFixed(3)}</p>
@@ -375,7 +375,7 @@ export default function AnalyticsPage() {
               ))}
             </div>
             {improvement !== null && (
-              <p className="text-sm font-medium bg-[#e8ece3] rounded-xl p-3 mt-5">
+              <p className="text-sm font-medium bg-[#eee9ff] rounded-xl p-3 mt-5">
                 Random Forest-ийн MAE нь Historical Mean-ээс {improvement.toFixed(2)}% бага.
               </p>
             )}
@@ -387,7 +387,7 @@ export default function AnalyticsPage() {
         )}
       </section>
 
-      <section className="bg-[#e8ece3] rounded-3xl p-5 mb-6">
+      <section className="bg-[#eee9ff] rounded-3xl p-5 mb-6">
         <h2 className="font-bold flex items-center gap-2"><Package size={20} /> Танай өрхийн бодит таамаглал</h2>
         <p className="text-sm mt-2 leading-relaxed">
           Бүтээгдэхүүний үлдэгдлээ тогтмол шинэчлэхэд AHUI тухайн өрхийн хэрэглээний түүхээр дуусах хугацааг тооцно.
@@ -398,8 +398,8 @@ export default function AnalyticsPage() {
         </button>
       </section>
 
-      <section className="bg-white rounded-3xl p-5 mb-6">
-        <p className="text-xs font-bold text-[#b28a4d]">ТУРШИЛТЫН ӨГӨГДӨЛ</p>
+      <section className="bg-white rounded-3xl p-5 border border-[#eeeaf5] shadow-sm mb-6">
+        <p className="text-xs font-bold text-[#7967ed]">ТУРШИЛТЫН ӨГӨГДӨЛ</p>
         <h2 className="font-bold mt-2">Random Forest загварыг турших</h2>
         <p className="text-sm text-gray-500 mt-2 mb-4">
           Анхны утгууд нь зохиомол API туршилтын жишээ. Эдгээр нь танай өрхийн бодит худалдан авалт, бүтээгдэхүүний дуусах хугацаа биш.
@@ -441,9 +441,9 @@ export default function AnalyticsPage() {
         <div aria-live="polite">
           {predictionError && <p className="text-sm text-red-600 mt-4">Таамаглал авах боломжгүй байна. Backend холболтоо шалгаарай.</p>}
           {repurchase && (
-            <div className="bg-[#e8ece3] rounded-2xl p-5 mt-5 text-center">
-              <p className="text-xs font-bold text-[#293d34]">ДАВТАН ХУДАЛДАН АВАЛТЫН ХУГАЦАА</p>
-              <p className="text-4xl font-bold mt-3 text-[#293d34]">{repurchase.predicted_days.toFixed(1)} хоног</p>
+            <div className="bg-[#eee9ff] rounded-2xl p-5 mt-5 text-center">
+              <p className="text-xs font-bold text-[#292542]">ДАВТАН ХУДАЛДАН АВАЛТЫН ХУГАЦАА</p>
+              <p className="text-4xl font-bold mt-3 text-[#292542]">{repurchase.predicted_days.toFixed(1)} хоног</p>
               <p className="text-xs text-gray-600 mt-3">{repurchase.model} · {repurchase.dataset}</p>
               <p className="text-xs text-gray-600 mt-2">Демо таамаглал. Бүтээгдэхүүн дуусах хугацаа биш.</p>
             </div>
@@ -452,12 +452,12 @@ export default function AnalyticsPage() {
       </section>
 
       <details className="mb-6">
-        <summary className="bg-white rounded-2xl p-4 cursor-pointer font-medium mb-4">
+        <summary className="bg-white rounded-2xl p-4 border border-[#eeeaf5] shadow-sm cursor-pointer font-medium mb-4">
           CP1: Хуучин Logistic Regression ангиллын туршилт
         </summary>
       {/* Model information */}
 
-      <section className="bg-[#293d34] text-white rounded-3xl p-6 mb-6">
+      <section className="bg-[#292542] text-white rounded-3xl p-6 mb-6">
 
         <Brain size={35} />
 
@@ -465,7 +465,7 @@ export default function AnalyticsPage() {
           Logistic Regression
         </h2>
 
-        <p className="text-sm text-[#c9d4c6] mt-2">
+        <p className="text-sm text-[#d9d3ea] mt-2">
           Давтан худалдан авалтын ангилал
         </p>
 
@@ -478,7 +478,7 @@ export default function AnalyticsPage() {
               124,056
             </p>
 
-            <p className="text-xs text-[#c9d4c6]">
+            <p className="text-xs text-[#d9d3ea]">
               Dataset мөр
             </p>
           </div>
@@ -490,7 +490,7 @@ export default function AnalyticsPage() {
               21
             </p>
 
-            <p className="text-xs text-[#c9d4c6]">
+            <p className="text-xs text-[#d9d3ea]">
               Бүтээгдэхүүний ангилал
             </p>
           </div>
@@ -534,21 +534,21 @@ export default function AnalyticsPage() {
             ].map((item) => (
               <div
                 key={item.name}
-                className="bg-white rounded-2xl p-4"
+                className="bg-white rounded-2xl p-4 border border-[#eeeaf5] shadow-sm"
               >
 
                 <p className="text-xs text-gray-500">
                   {item.name}
                 </p>
 
-                <p className="text-2xl font-bold mt-2">
+                <p className="text-3xl font-extrabold tracking-tight mt-2">
                   {(item.value * 100).toFixed(2)}%
                 </p>
 
                 <div className="h-2 bg-gray-100 rounded-full mt-3 overflow-hidden">
 
                   <div
-                    className="h-full bg-[#a8b5a2] rounded-full"
+                    className="h-full bg-[#9382ef] rounded-full"
                     style={{
                       width: `${item.value * 100}%`,
                     }}
@@ -559,13 +559,13 @@ export default function AnalyticsPage() {
               </div>
             ))}
 
-            <div className="bg-white rounded-2xl p-4">
+            <div className="bg-white rounded-2xl p-4 border border-[#eeeaf5] shadow-sm">
 
               <p className="text-xs text-gray-500">
                 Test samples
               </p>
 
-              <p className="text-2xl font-bold mt-2">
+              <p className="text-3xl font-extrabold tracking-tight mt-2">
                 {metrics.test_samples.toLocaleString()}
               </p>
 
@@ -578,7 +578,7 @@ export default function AnalyticsPage() {
 
       {/* Product search */}
 
-      <section className="bg-white rounded-3xl p-5 mb-6">
+      <section className="bg-white rounded-3xl p-5 border border-[#eeeaf5] shadow-sm mb-6">
 
         <h2 className="font-bold mb-2">
           ML загвар турших
@@ -607,7 +607,7 @@ export default function AnalyticsPage() {
           <button
             type="submit"
             disabled={searching}
-            className="bg-[#293d34] text-white rounded-xl px-4"
+            className="bg-[#292542] text-white rounded-xl px-4"
           >
             {searching ? (
               <Loader2
@@ -639,8 +639,8 @@ export default function AnalyticsPage() {
               className={`w-full text-left rounded-xl p-3 flex gap-3 items-center ${
                 selected?.product_id ===
                 product.product_id
-                  ? "bg-[#e8ece3] border border-[#293d34]"
-                  : "bg-[#f8f5ee]"
+                  ? "bg-[#eee9ff] border border-[#292542]"
+                  : "bg-[#f5f2fc]"
               }`}
             >
 
@@ -668,7 +668,7 @@ export default function AnalyticsPage() {
         </div>
 
         {selected && (
-          <div className="bg-[#e8ece3] rounded-xl p-4 mt-5">
+          <div className="bg-[#eee9ff] rounded-xl p-4 mt-5">
 
             <p className="text-xs font-bold">
               СОНГОСОН БҮТЭЭГДЭХҮҮН
@@ -732,7 +732,7 @@ export default function AnalyticsPage() {
       {analysis && (
         <section className="bg-white rounded-3xl p-6 mb-6">
 
-          <p className="text-xs font-bold text-[#b28a4d]">
+          <p className="text-xs font-bold text-[#7967ed]">
             MACHINE LEARNING RESULT
           </p>
 
@@ -742,7 +742,7 @@ export default function AnalyticsPage() {
 
           <div className="text-center py-8">
 
-            <p className="text-5xl font-bold text-[#293d34]">
+            <p className="text-5xl font-bold text-[#292542]">
               {analysis.result.percentage}%
             </p>
 
@@ -754,7 +754,7 @@ export default function AnalyticsPage() {
             <div className="h-4 bg-gray-100 rounded-full mt-5 overflow-hidden">
 
               <div
-                className="h-full bg-[#a8b5a2] rounded-full transition-all"
+                className="h-full bg-[#9382ef] rounded-full transition-all"
                 style={{
                   width: `${analysis.result.percentage}%`,
                 }}
@@ -764,7 +764,7 @@ export default function AnalyticsPage() {
 
           </div>
 
-          <div className="bg-[#e8ece3] rounded-xl p-4 space-y-3">
+          <div className="bg-[#eee9ff] rounded-xl p-4 space-y-3">
 
             <p className="text-sm">
               Ангилал:{" "}
@@ -799,7 +799,7 @@ export default function AnalyticsPage() {
 
       {/* Limitations */}
 
-      <section className="bg-[#e8ece3] rounded-2xl p-4 flex gap-3">
+      <section className="bg-[#eee9ff] rounded-2xl p-4 flex gap-3">
 
         <Info size={22} className="shrink-0" />
 

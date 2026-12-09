@@ -1,21 +1,15 @@
 import Image from "next/image";
 
-interface LogoProps {
-  size?: number;
-}
-
-export default function Logo({
-  size = 120,
-}: LogoProps) {
+export default function Logo() {
   return (
-    <div className="flex justify-center items-center">
+    <div className="flex items-center justify-center">
       <Image
-        src="/icons/logo.png"
-        alt="AHUI Smart Living"
-        width={size}
-        height={size}
+        src="/logo.png"
+        alt="AHUI"
+        width={140}
+        height={140}
+        className="rounded-3xl object-contain"
         priority
-        className="rounded-[26%] shadow-lg object-contain"
       />
     </div>
   );

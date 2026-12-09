@@ -3,9 +3,9 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Logo from "@/components/Logo";
 import api from "@/lib/api";
 import { toast } from "sonner";
+import AuthShell from "@/components/AuthShell";
 
 export default function Login() {
   const router = useRouter();
@@ -59,11 +59,7 @@ export default function Login() {
   }
 
   return (
-    <main className="auth-page">
-      <div className="auth-card">
-        <div className="flex justify-center mb-6">
-          <Logo />
-        </div>
+      <AuthShell>
 
         <h1 className="text-2xl font-bold">
           Эргээд тавтай морил
@@ -110,7 +106,6 @@ export default function Login() {
             Бүртгүүлэх
           </Link>
         </p>
-      </div>
-    </main>
+      </AuthShell>
   );
 }
